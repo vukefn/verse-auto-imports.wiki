@@ -63,9 +63,8 @@ using { /Fortnite.com/Devices }
 using { /UnrealEngine.com/Temporary/SpatialMath }
 using { /Verse.org/Simulation }
 
-using { ../shared/Utils }
-using { ./components/PlayerManager }
-using { ./local/CustomDevice }
+using { Utils }
+using { Components.PlayerManager }
 ```
 
 ### Empty Lines After Imports
