@@ -1,0 +1,173 @@
+# Configuration
+
+Settings are organized into logical sections for easier navigation. Access via `Ctrl+,` and search "Verse Auto Imports".
+
+## Table of Contents
+
+- [General Settings](#general-settings)
+- [Import Behavior](#import-behavior)
+- [Quick Fix Settings](#quick-fix-settings)
+- [Path Conversion](#path-conversion)
+- [Experimental Features](#experimental-features)
+- [Full Configuration Reference](#full-configuration-reference)
+
+---
+
+## General Settings
+
+Core functionality settings:
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `general.autoImport` | `true` | Enable/disable automatic importing |
+| `general.autoImportDebounceDelay` | `3000` | Debounce delay (ms) - waits this long after you stop typing before auto-importing |
+| `general.diagnosticDelay` | `1000` | [Deprecated - use autoImportDebounceDelay] Delay (ms) before processing errors |
+
+---
+
+## Import Behavior
+
+Control how imports are handled:
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `behavior.importSyntax` | `"curly"` | Use `using { /Path }` or `using. /Path` |
+| `behavior.preserveImportLocations` | `true` | Keep existing imports where they are |
+| `behavior.sortImportsAlphabetically` | `true` | Sort imports alphabetically |
+| `behavior.importGrouping` | `"none"` | Group digest vs local imports |
+| `behavior.emptyLinesAfterImports` | `1` | Number of empty lines after imports (0-5) |
+| `behavior.multiOptionStrategy` | `"quickfix"` | How to handle multiple import options |
+| `behavior.ambiguousImports` | `{...}` | Preferred paths for ambiguous classes |
+| `behavior.digestImportPrefixes` | `[...]` | Path prefixes that identify digest imports |
+
+### Import Grouping Options
+
+Control how imports are organized and grouped:
+
+```json
+{
+    "verseAutoImports.behavior.importGrouping": "none"
+}
+```
+
+| Value | Description |
+|-------|-------------|
+| `"none"` | All imports are mixed together (default) |
+| `"digestFirst"` | Digest imports first, then local imports with a blank line separator |
+| `"localFirst"` | Local imports first, then digest imports with a blank line separator |
+
+Example with `"digestFirst"`:
+
+```verse
+using { /Fortnite.com/Devices }
+using { /UnrealEngine.com/Temporary/SpatialMath }
+using { /Verse.org/Simulation }
+
+using { ../shared/Utils }
+using { ./components/PlayerManager }
+using { ./local/CustomDevice }
+```
+
+### Empty Lines After Imports
+
+Control the spacing between imports and code:
+
+```json
+{
+    "verseAutoImports.behavior.emptyLinesAfterImports": 1
+}
+```
+
+| Value | Description |
+|-------|-------------|
+| `0` | No empty line between imports and code |
+| `1` | One empty line (default, recommended) |
+| `2-5` | Multiple empty lines for additional visual separation |
+
+This setting is automatically applied:
+- When saving files
+- When adding new imports (auto-import or quick fix)
+- When running "Optimize Imports" command
+
+### Multi-Option Strategies
+
+```json
+{
+    "verseAutoImports.behavior.multiOptionStrategy": "quickfix"
+}
+```
+
+| Value | Description |
+|-------|-------------|
+| `"quickfix"` | Show quick fix menu (recommended) |
+| `"auto_shortest"` | Automatically choose shortest path |
+| `"auto_first"` | Automatically choose first option |
+| `"disabled"` | Ignore multi-option scenarios |
+
+---
+
+## Quick Fix Settings
+
+Quick fix menu customization:
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `quickFix.ordering` | `"confidence"` | Sort by confidence, alphabetical, or priority |
+| `quickFix.showDescriptions` | `false` | Show descriptions in quick fix menu |
+
+---
+
+## Path Conversion
+
+Absolute/relative path conversion settings:
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `pathConversion.enableCodeLens` | `true` | Show CodeLens actions to convert paths |
+| `pathConversion.codeLensVisibility` | `"hover"` | When to show CodeLens: `"hover"` or `"always"` |
+| `pathConversion.codeLensHideDelay` | `1000` | Milliseconds before hiding CodeLens after leaving hover (hover mode) |
+| `pathConversion.scanDepth` | `5` | Max directory depth for module scanning |
+
+---
+
+## Experimental Features
+
+> **Warning:** These features are experimental and may not always provide accurate suggestions.
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `experimental.useDigestFiles` | `false` | Use digest files for suggestions |
+| `experimental.unknownIdentifierResolution` | `"disabled"` | Resolution strategy for unknown IDs |
+
+---
+
+## Full Configuration Reference
+
+All settings with their full paths:
+
+```json
+{
+    "verseAutoImports.general.autoImport": true,
+    "verseAutoImports.general.autoImportDebounceDelay": 3000,
+    "verseAutoImports.general.diagnosticDelay": 1000,
+    "verseAutoImports.behavior.importSyntax": "curly",
+    "verseAutoImports.behavior.preserveImportLocations": true,
+    "verseAutoImports.behavior.sortImportsAlphabetically": true,
+    "verseAutoImports.behavior.importGrouping": "none",
+    "verseAutoImports.behavior.emptyLinesAfterImports": 1,
+    "verseAutoImports.behavior.multiOptionStrategy": "quickfix",
+    "verseAutoImports.behavior.digestImportPrefixes": [
+        "/Verse.org/",
+        "/Fortnite.com/",
+        "/UnrealEngine.com/"
+    ],
+    "verseAutoImports.quickFix.ordering": "confidence",
+    "verseAutoImports.quickFix.showDescriptions": false,
+    "verseAutoImports.pathConversion.enableCodeLens": true,
+    "verseAutoImports.pathConversion.codeLensVisibility": "hover",
+    "verseAutoImports.pathConversion.codeLensHideDelay": 1000,
+    "verseAutoImports.pathConversion.scanDepth": 5,
+    "verseAutoImports.experimental.useDigestFiles": false,
+    "verseAutoImports.experimental.unknownIdentifierResolution": "disabled"
+}
+```

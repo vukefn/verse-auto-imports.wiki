@@ -1,0 +1,171 @@
+# Troubleshooting
+
+Common issues and solutions for Verse Auto Imports.
+
+## Table of Contents
+
+- [Extension Not Working](#extension-not-working)
+- [Wrong Imports Being Suggested](#wrong-imports-being-suggested)
+- [Path Conversion Issues](#path-conversion-issues)
+- [Viewing Logs](#viewing-logs)
+- [Getting Help](#getting-help)
+
+---
+
+## Extension Not Working
+
+If the extension doesn't seem to be doing anything:
+
+### 1. Check File Type
+
+Ensure you're working with `.verse` files. The extension only activates for Verse language files.
+
+### 2. Check Language Support
+
+Make sure Verse language support is enabled in VS Code. You should see "Verse" in the bottom-right language indicator when editing a `.verse` file.
+
+### 3. Check Output Logs
+
+View extension logs for error messages:
+
+1. Open `View` > `Output`
+2. Select `Verse Auto Imports` from the dropdown (shows important messages)
+3. Or select `Verse Auto Imports - Debug` for detailed debug logs
+
+### 4. Check Extension Status
+
+Look for "Auto Imports" in the VS Code status bar (bottom). Click it to access the status menu and verify the extension is enabled.
+
+### 5. Reload Window
+
+Try reloading VS Code:
+- Press `Ctrl+Shift+P`
+- Type "Reload Window"
+- Press Enter
+
+---
+
+## Wrong Imports Being Suggested
+
+If the extension suggests incorrect imports:
+
+### Configure Ambiguous Imports
+
+For classes that exist in multiple modules, specify your preferred module:
+
+```json
+{
+    "verseAutoImports.behavior.ambiguousImports": {
+        "vector3": "/UnrealEngine.com/Temporary/SpatialMath",
+        "vector2": "/UnrealEngine.com/Temporary/SpatialMath",
+        "rotation": "/UnrealEngine.com/Temporary/SpatialMath"
+    }
+}
+```
+
+### Use Quick Fix Mode
+
+If auto-import picks the wrong option, switch to manual quick fix mode:
+
+```json
+{
+    "verseAutoImports.general.autoImport": false
+}
+```
+
+Then use `Ctrl+.` on errors to manually choose the correct import.
+
+### Adjust Multi-Option Strategy
+
+Change how the extension handles multiple import options:
+
+```json
+{
+    "verseAutoImports.behavior.multiOptionStrategy": "quickfix"
+}
+```
+
+Options:
+- `"quickfix"` - Always show a menu to choose (recommended)
+- `"auto_shortest"` - Auto-select the shortest path
+- `"auto_first"` - Auto-select the first option
+- `"disabled"` - Don't handle multi-option scenarios
+
+---
+
+## Path Conversion Issues
+
+### Module Not Found
+
+If "Use absolute path" doesn't find your module:
+
+1. Ensure the module exists in your project's `Content/` folder
+2. Check that your `.uefnproject` file is properly configured
+3. Increase the scan depth if needed:
+
+```json
+{
+    "verseAutoImports.pathConversion.scanDepth": 10
+}
+```
+
+### CodeLens Not Showing
+
+If the path conversion options don't appear:
+
+1. Check that CodeLens is enabled:
+```json
+{
+    "verseAutoImports.pathConversion.enableCodeLens": true
+}
+```
+
+2. Try setting visibility to "always":
+```json
+{
+    "verseAutoImports.pathConversion.codeLensVisibility": "always"
+}
+```
+
+---
+
+## Viewing Logs
+
+The extension provides two output channels for debugging:
+
+### User Channel (Important Messages)
+
+Shows INFO, WARN, and ERROR level messages:
+
+1. `View` > `Output`
+2. Select `Verse Auto Imports`
+
+### Debug Channel (All Details)
+
+Shows all messages including TRACE and DEBUG:
+
+1. `View` > `Output`
+2. Select `Verse Auto Imports - Debug`
+
+### Export Logs
+
+To share logs when reporting issues:
+
+1. Click "Auto Imports" in the status bar
+2. Go to `Utilities`
+3. Click `Export Debug Logs`
+
+---
+
+## Getting Help
+
+Still having issues?
+
+- **GitHub Issues:** [Report a bug](https://github.com/VukeFN/verse-auto-imports/issues)
+- **Discussions:** [Ask questions](https://github.com/VukeFN/verse-auto-imports/discussions)
+
+When reporting issues, please include:
+- VS Code version
+- Extension version
+- Relevant log output
+- Steps to reproduce the problem

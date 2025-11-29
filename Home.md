@@ -1,1 +1,56 @@
-Welcome to the verse-auto-imports wiki!
+# Verse Auto Imports
+
+**Intelligent import management for Verse development in UEFN**
+
+Stop manually managing imports in your Verse code. This extension automatically detects missing imports, provides smart suggestions, and keeps your code organized with zero configuration.
+
+## Quick Navigation
+
+- **[Features](Features)** - Detailed guide to all features
+- **[Configuration](Configuration)** - Complete settings reference
+- **[Troubleshooting](Troubleshooting)** - Common issues and solutions
+
+## Quick Start
+
+### Installation
+
+1. Open VS Code
+2. Go to Extensions (`Ctrl+Shift+X`)
+3. Search for "Verse Auto Imports"
+4. Click Install
+
+### Basic Usage
+
+Just start coding! The extension works automatically:
+
+```verse
+# Type this - you'll get an error for missing import
+if(MyCharacter := Player.GetFortCharacter[]){}
+
+# Extension automatically adds: using { /Fortnite.com/Characters }
+# Or shows you quick fix options to choose from!
+```
+
+## Key Features
+
+- **Automatic Import Detection** - Detects missing imports in real-time as you code
+- **Multi-Option Quick Fixes** - Choose from multiple import options when VS Code finds ambiguous identifiers
+- **Full Path Conversion** - Convert relative imports to full path format with CodeLens
+- **Smart Error Recognition** - Enhanced pattern matching for various Verse compiler errors
+- **Zero Configuration** - Works perfectly out of the box with sensible defaults
+- **Import Organization** - Automatically sorts and consolidates imports with proper spacing
+- **Flexible Configuration** - Customize behavior to match your coding style
+
+## Requirements
+
+- **VS Code:** 1.85.0 or newer
+- **Environment:** Working with `.verse` files in a UEFN project
+- **Language Server:** Verse language support enabled
+
+## Contributing
+
+Found a bug or want to contribute? We welcome issues and pull requests!
+
+- **GitHub Repository:** [verse-auto-imports](https://github.com/VukeFN/verse-auto-imports)
+- **Issues:** Report bugs and request features
+- **Discussions:** Share ideas and get help
