@@ -130,6 +130,57 @@ If the path conversion options don't appear:
 
 ---
 
+## Cache Issues
+
+### Stale Cache
+
+If import suggestions seem outdated:
+
+1. **Rebuild the cache manually:**
+   - Press `Ctrl+Shift+P`
+   - Search for "Verse: Rebuild Project Path Cache"
+   - Wait for the rebuild to complete
+
+2. **Check cache status:**
+   - Press `Ctrl+Shift+P`
+   - Search for "Verse: Show Cache Status"
+   - Verify the cache is up to date
+
+### Cache Not Updating
+
+If changes to `.verse` files aren't reflected:
+
+1. Check that caching is enabled:
+```json
+{
+    "verseAutoImports.cache.enableProjectCache": true
+}
+```
+
+2. Try adjusting the watcher debounce delay:
+```json
+{
+    "verseAutoImports.cache.watcherDebounceMs": 1000
+}
+```
+
+3. Manually rebuild the cache as described above
+
+### Slow Startup
+
+If VS Code starts slowly:
+
+1. Disable auto-rebuild on startup:
+```json
+{
+    "verseAutoImports.cache.autoRebuildOnStartup": false
+}
+```
+
+The cache will use persisted data from the previous session and update incrementally as you work.
+
+---
+
 ## Viewing Logs
 
 The extension provides two output channels for debugging:
