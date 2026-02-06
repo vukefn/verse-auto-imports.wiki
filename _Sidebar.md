@@ -4,6 +4,7 @@
 - [Features](Features)
 - [Configuration](Configuration)
 - [Troubleshooting](Troubleshooting)
+- [Development](Development)
 
 ## Resources
 

@@ -13,6 +13,7 @@ This page provides detailed explanations of all Verse Auto Imports features.
 - [Command Palette](#command-palette)
 - [Ambiguous Import Handling](#ambiguous-import-handling)
 - [Experimental Features](#experimental-features)
+- [Path Tree Caching](#path-tree-caching)
 
 ---
 
@@ -202,3 +203,70 @@ Configure preferred modules for classes that exist in multiple places:
 ```
 
 > **Note:** These features are experimental and may not always provide accurate suggestions.
+
+---
+
+## Path Tree Caching
+
+The extension builds a path tree cache of your project's Verse declarations for fast import resolution. This happens automatically in the background.
+
+### What Gets Cached
+
+The cache scans all `.verse` files in your project and extracts:
+
+- **Modules** - `ModuleName := module:`
+- **Classes** - `ClassName := class(parent):`
+- **Structs** - `StructName := struct:`
+- **Interfaces** - `InterfaceName := interface:`
+- **Enums** - `EnumName := enum:` or `enum<open>:`
+- **Functions** - `FunctionName(params)<effects>:`
+- **Extension Methods** - `(Type:type).MethodName(params):`
+- **Variables** - `VariableName : type`
+
+### Supported Specifiers
+
+The parser correctly handles all Verse specifiers:
+
+**Visibility specifiers:**
+- `<public>`, `<protected>`, `<private>`, `<internal>`, `<scoped>`
+
+**Type specifiers:**
+- `<final>`, `<abstract>`, `<concrete>`, `<native>`, `<persistable>`, `<open>`, `<closed>`
+
+**Effect specifiers:**
+- `<transacts>`, `<decides>`, `<suspends>`, `<computes>`, `<converges>`
+
+Multi-specifier declarations like `MyClass<native><public>` are fully supported.
+
+### Cache Storage
+
+The cache is stored in VS Code's workspace storage (`workspaceState`) and persists across sessions. The cache includes:
+
+- All parsed identifiers with their full paths
+- Source file locations for each declaration
+- File index for quick lookups
+
+### Automatic Invalidation
+
+File watchers automatically update the cache when:
+
+- A `.verse` file is modified
+- A `.verse` file is created
+- A `.verse` file is deleted
+
+Changes are debounced (500ms) to avoid excessive updates during rapid saves.
+
+### Manual Rebuild
+
+To force a complete cache rebuild, use the Command Palette:
+
+1. Press `Ctrl+Shift+P`
+2. Search for "Verse: Rebuild Path Cache"
+3. Wait for the rebuild to complete
+
+### Cache Statistics
+
+View cache statistics in the VS Code Output panel:
+1. Open Output panel (`Ctrl+Shift+U`)
+2. Select "Verse Auto Imports" from the dropdown
+3. Look for cache-related log entries

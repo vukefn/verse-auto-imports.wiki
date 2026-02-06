@@ -9,6 +9,7 @@ Stop manually managing imports in your Verse code. This extension automatically 
 - **[Features](Features)** - Detailed guide to all features
 - **[Configuration](Configuration)** - Complete settings reference
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
+- **[Development](Development)** - Updating digest files and contributing
 
 ## Quick Start
 
@@ -37,6 +38,7 @@ if(MyCharacter := Player.GetFortCharacter[]){}
 - **Multi-Option Quick Fixes** - Choose from multiple import options when VS Code finds ambiguous identifiers
 - **Full Path Conversion** - Convert relative imports to full path format with CodeLens
 - **Smart Error Recognition** - Enhanced pattern matching for various Verse compiler errors
+- **Path Tree Caching** - Fast identifier resolution with automatic cache updates
 - **Zero Configuration** - Works perfectly out of the box with sensible defaults
 - **Import Organization** - Automatically sorts and consolidates imports with proper spacing
 - **Flexible Configuration** - Customize behavior to match your coding style
