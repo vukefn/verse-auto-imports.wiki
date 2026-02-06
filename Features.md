@@ -5,6 +5,8 @@ This page provides detailed explanations of all Verse Auto Imports features.
 ## Table of Contents
 
 - [Automatic Import Detection](#automatic-import-detection)
+- [Asset Class Name Detection](#asset-class-name-detection)
+- [Legacy UEFN Project Structure Support](#legacy-uefn-project-structure-support)
 - [Multi-Option Quick Fixes](#multi-option-quick-fixes)
 - [Auto-Import Debouncing](#auto-import-debouncing)
 - [Path Conversion](#path-conversion)
@@ -24,6 +26,36 @@ When you use an identifier that needs an import, like `player` or `creative_devi
 1. **Detects** the error pattern
 2. **Extracts** the required import information
 3. **Adds** the import automatically or **shows quick fix options**
+
+---
+
+## Asset Class Name Detection
+
+The extension automatically detects asset class names from your project's `Assets.digest.verse` file to provide accurate import suggestions.
+
+### How It Works
+
+When UEFN builds your project, it generates an `Assets.digest.verse` file containing all asset class definitions. The extension:
+
+1. Parses this file to extract class name mappings
+2. Corrects import suggestions when a class name exists in the asset digest
+3. For example: If you use `my_texture` and it's defined in `Ake.UI.UI_UMG.my_texture`, the extension correctly suggests importing `Ake.UI` rather than `Ake.UI.UI_UMG`
+
+### Automatic Updates
+
+A file watcher monitors your `Assets.digest.verse` file and automatically refreshes the class name cache when changes are detected.
+
+---
+
+## Legacy UEFN Project Structure Support
+
+The extension supports both current and legacy UEFN folder structures:
+
+- Automatically detects your project layout
+- Searches up to 5 parent directories for `.uefnproject` files
+- Handles nested Content folders under `Plugins/<ProjectName>/Content`
+
+This ensures compatibility with older UEFN projects that may have different directory structures.
 
 ---
 
@@ -164,14 +196,52 @@ Then use `Ctrl+.` on any error to see import options.
 
 Available commands (`Ctrl+Shift+P`):
 
+### Import Management
+
 | Command | Description |
 |---------|-------------|
 | **Verse: Optimize Imports** | Sort and organize all imports in current file |
 | **Verse: Add Import** | Add a specific import (used by quick fixes) |
+
+### Path Conversion
+
+| Command | Description |
+|---------|-------------|
 | **Verse: Use Absolute Path** | Convert a single import to absolute path format |
 | **Verse: Use Absolute Paths for All** | Convert all relative imports to absolute paths |
 | **Verse: Use Relative Path** | Convert a single import to relative path format |
 | **Verse: Use Relative Paths for All** | Convert all absolute path imports to relative paths |
+
+### Toggle Settings
+
+| Command | Description |
+|---------|-------------|
+| **Verse: Toggle Auto Import** | Enable/disable automatic importing |
+| **Verse: Toggle Preserve Import Locations** | Toggle between preserving or consolidating imports |
+| **Verse: Toggle Import Syntax** | Switch between curly and dot import syntax |
+| **Verse: Toggle Digest Files** | Enable/disable digest file lookup |
+| **Verse: Toggle Path Conversion Helper** | Show/hide path conversion CodeLens |
+
+### Auto Import Control
+
+| Command | Description |
+|---------|-------------|
+| **Verse: Snooze Auto Import** | Pause auto-imports for 5 minutes |
+| **Verse: Cancel Snooze** | Resume auto-imports before snooze expires |
+
+### Cache Management
+
+| Command | Description |
+|---------|-------------|
+| **Verse: Rebuild Project Path Cache** | Force a complete cache rebuild |
+| **Verse: Show Cache Status** | View cache statistics and health |
+
+### Utilities
+
+| Command | Description |
+|---------|-------------|
+| **Verse: Show Quick Menu** | Open the status bar quick menu |
+| **Verse: Export Debug Logs** | Export debug logs to a file for troubleshooting |
 
 ---
 
@@ -266,7 +336,14 @@ To force a complete cache rebuild, use the Command Palette:
 
 ### Cache Statistics
 
-View cache statistics in the VS Code Output panel:
+View cache statistics using the Command Palette:
+
+1. Press `Ctrl+Shift+P`
+2. Search for "Verse: Show Cache Status"
+3. View module count, entry count, and cache age
+
+Or view detailed logs in the Output panel:
+
 1. Open Output panel (`Ctrl+Shift+U`)
 2. Select "Verse Auto Imports" from the dropdown
 3. Look for cache-related log entries

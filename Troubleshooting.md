@@ -7,6 +7,7 @@ Common issues and solutions for Verse Auto Imports.
 - [Extension Not Working](#extension-not-working)
 - [Wrong Imports Being Suggested](#wrong-imports-being-suggested)
 - [Path Conversion Issues](#path-conversion-issues)
+- [Cache Issues](#cache-issues)
 - [Viewing Logs](#viewing-logs)
 - [Getting Help](#getting-help)
 

@@ -37,13 +37,20 @@ src/data/
 
 ### Where to Find Digest Files
 
-Digest files are generated when you build a UEFN project. They can be found in your project's intermediate files:
+Digest files are generated when you build a UEFN project. They are stored in your local AppData:
 
 ```
-<YourProject>/Intermediate/VerseDigest/
-  Fortnite.digest.verse
-  UnrealEngine.digest.verse
-  Verse.digest.verse
+%LOCALAPPDATA%\UnrealEditorFortnite\Saved\VerseProject\<ProjectName>\
+  Fortnite\Fortnite.digest.verse
+  UnrealEngine\UnrealEngine.digest.verse
+  Verse\Verse.digest.verse
+```
+
+Example paths:
+```
+C:\Users\<username>\AppData\Local\UnrealEditorFortnite\Saved\VerseProject\MyProject\Fortnite\Fortnite.digest.verse
+C:\Users\<username>\AppData\Local\UnrealEditorFortnite\Saved\VerseProject\MyProject\UnrealEngine\UnrealEngine.digest.verse
+C:\Users\<username>\AppData\Local\UnrealEditorFortnite\Saved\VerseProject\MyProject\Verse\Verse.digest.verse
 ```
 
 **Community Resource:** The [vz-creates/uefn](https://github.com/vz-creates/uefn) repository maintains updated digest files for each UEFN release. This is the recommended source for getting the latest digest files without needing to build a project yourself.
@@ -56,11 +63,11 @@ Digest files are generated when you build a UEFN project. They can be found in y
 
    Download the latest digest files from [github.com/vz-creates/uefn](https://github.com/vz-creates/uefn)
 
-   **Option B: From your UEFN project**
+   **Option B: From your UEFN project AppData**
 
    After building your project in UEFN, find the digest files in:
    ```
-   <YourProject>/Intermediate/VerseDigest/
+   %LOCALAPPDATA%\UnrealEditorFortnite\Saved\VerseProject\<ProjectName>\
    ```
 
 2. **Replace the source files**

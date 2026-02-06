@@ -9,6 +9,7 @@ Settings are organized into logical sections for easier navigation. Access via `
 - [Quick Fix Settings](#quick-fix-settings)
 - [Path Conversion](#path-conversion)
 - [Experimental Features](#experimental-features)
+- [Cache Settings](#cache-settings)
 - [Full Configuration Reference](#full-configuration-reference)
 
 ---
@@ -111,7 +112,7 @@ Quick fix menu customization:
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `quickFix.ordering` | `"confidence"` | Sort by confidence, alphabetical, or priority |
+| `quickFix.sortAlphabetically` | `false` | Sort quick fix options alphabetically |
 | `quickFix.showDescriptions` | `false` | Show descriptions in quick fix menu |
 
 ---
@@ -140,6 +141,36 @@ Absolute/relative path conversion settings:
 
 ---
 
+## Cache Settings
+
+Project path tree caching settings for faster module resolution:
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `cache.enableProjectCache` | `true` | Enable project path tree caching for faster module resolution |
+| `cache.autoRebuildOnStartup` | `false` | Automatically rebuild cache on VS Code startup |
+| `cache.watcherDebounceMs` | `500` | File watcher debounce delay (100-5000ms) |
+
+### Cache Behavior
+
+The cache stores parsed identifiers from all `.verse` files in your project:
+
+```json
+{
+    "verseAutoImports.cache.enableProjectCache": true,
+    "verseAutoImports.cache.autoRebuildOnStartup": false,
+    "verseAutoImports.cache.watcherDebounceMs": 500
+}
+```
+
+| Setting | Description |
+|---------|-------------|
+| `enableProjectCache` | When enabled, the extension builds and maintains a path tree of your project for faster lookups |
+| `autoRebuildOnStartup` | Forces a full cache rebuild when VS Code starts (slower startup but ensures fresh cache) |
+| `watcherDebounceMs` | How long to wait after file changes before updating the cache (prevents excessive updates during rapid saves) |
+
+---
+
 ## Full Configuration Reference
 
 All settings with their full paths:
@@ -160,13 +191,16 @@ All settings with their full paths:
         "/Fortnite.com/",
         "/UnrealEngine.com/"
     ],
-    "verseAutoImports.quickFix.ordering": "confidence",
+    "verseAutoImports.quickFix.sortAlphabetically": false,
     "verseAutoImports.quickFix.showDescriptions": false,
     "verseAutoImports.pathConversion.enableCodeLens": true,
     "verseAutoImports.pathConversion.codeLensVisibility": "hover",
     "verseAutoImports.pathConversion.codeLensHideDelay": 1000,
     "verseAutoImports.pathConversion.scanDepth": 5,
     "verseAutoImports.experimental.useDigestFiles": false,
-    "verseAutoImports.experimental.unknownIdentifierResolution": "disabled"
+    "verseAutoImports.experimental.unknownIdentifierResolution": "disabled",
+    "verseAutoImports.cache.enableProjectCache": true,
+    "verseAutoImports.cache.autoRebuildOnStartup": false,
+    "verseAutoImports.cache.watcherDebounceMs": 500
 }
 ```
