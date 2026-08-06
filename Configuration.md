@@ -34,7 +34,7 @@ Control how imports are handled:
 |---------|---------|-------------|
 | `behavior.importSyntax` | `"curly"` | Use `using { /Path }` or `using. /Path` |
 | `behavior.preserveImportLocations` | `true` | Keep existing imports where they are |
-| `behavior.sortImportsAlphabetically` | `true` | Sort imports alphabetically |
+| `behavior.sortImportsAlphabetically` | `true` | Sort imports by rank (absolute paths, then bare local, then dotted local) rather than plain alphabetical order, because Verse import order is semantic |
 | `behavior.importGrouping` | `"none"` | Group digest vs local imports |
 | `behavior.emptyLinesAfterImports` | `1` | Number of empty lines after imports (0-5) |
 | `behavior.multiOptionStrategy` | `"quickfix"` | How to handle multiple import options |
@@ -186,6 +186,11 @@ All settings with their full paths:
     "verseAutoImports.behavior.importGrouping": "none",
     "verseAutoImports.behavior.emptyLinesAfterImports": 1,
     "verseAutoImports.behavior.multiOptionStrategy": "quickfix",
+    "verseAutoImports.behavior.ambiguousImports": {
+        "vector3": "/UnrealEngine.com/Temporary/SpatialMath",
+        "vector2": "/UnrealEngine.com/Temporary/SpatialMath",
+        "rotation": "/UnrealEngine.com/Temporary/SpatialMath"
+    },
     "verseAutoImports.behavior.digestImportPrefixes": [
         "/Verse.org/",
         "/Fortnite.com/",

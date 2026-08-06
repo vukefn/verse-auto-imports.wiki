@@ -44,6 +44,12 @@ Try reloading VS Code:
 - Type "Reload Window"
 - Press Enter
 
+### 6. Check Whether Auto Import Is Switched Off
+
+Open the status bar menu and look at the Auto Import row. `Snoozed (M:SS)` means a snooze is counting down and will end on its own, or immediately if you reload the window.
+
+If the row reads as off entirely, check `verseAutoImports.general.autoImport` in your user settings. Versions before 0.9.0 wrote that setting to `false` when you snoozed, and a reload or crash during the snooze could leave it off permanently. Re-enable **Auto Import** from the status bar menu once and it will stay on — the snooze no longer touches your settings.
+
 ---
 
 ## Wrong Imports Being Suggested
@@ -138,13 +144,18 @@ If import suggestions seem outdated:
 
 1. **Rebuild the cache manually:**
    - Press `Ctrl+Shift+P`
-   - Search for "Verse: Rebuild Project Path Cache"
+   - Search for "Verse Auto Imports: Rebuild Project Path Cache"
    - Wait for the rebuild to complete
 
 2. **Check cache status:**
    - Press `Ctrl+Shift+P`
-   - Search for "Verse: Show Cache Status"
+   - Search for "Verse Auto Imports: Show Cache Status"
    - Verify the cache is up to date
+
+3. **Start cold if the cache looks corrupt:**
+   - Press `Ctrl+Shift+P`
+   - Search for "Verse Auto Imports: Clear Project Path Cache"
+   - This wipes both the in-memory cache and its persisted copy without rebuilding, so the next lookup starts from scratch
 
 ### Cache Not Updating
 

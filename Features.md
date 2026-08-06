@@ -43,7 +43,9 @@ When UEFN builds your project, it generates an `Assets.digest.verse` file contai
 
 ### Automatic Updates
 
-A file watcher monitors your `Assets.digest.verse` file and automatically refreshes the class name cache when changes are detected.
+A file watcher monitors your `Assets.digest.verse` file and re-parses it when it changes, is created, or is deleted — so editing an asset in UEFN keeps working for the rest of the session, and opening VS Code before UEFN has generated the digest still picks it up once it appears.
+
+Changes to the `.uefnproject` file refresh the asset names as well, so a renamed or switched project does not answer from the previous project's assets.
 
 ---
 
@@ -190,58 +192,80 @@ Then use `Ctrl+.` on any error to see import options.
 { "verseAutoImports.behavior.preserveImportLocations": false }
 ```
 
+### Import Order Is Semantic
+
+Verse resolves `using` statements top-down, so a dotted local import such as `using { Economy.Shop }` needs its first segment (`Economy`) already in scope, which a bare import like `using { Features }` provides. Plain alphabetical sorting would place `Economy.Shop` first and reintroduce the "Unknown identifier" error the import was meant to fix.
+
+With `behavior.sortImportsAlphabetically` enabled (the default), sorting is therefore **rank-based** rather than purely alphabetical:
+
+1. Absolute paths, alphabetically
+2. Bare local imports, keeping their original relative order
+3. Dotted local imports, alphabetically
+
+A new import is ranked against the whole file, not against one block, so it lands in the group the file's ordering calls for rather than always the first group. With sorting disabled, order is left untouched and new imports are appended after the last group.
+
+### Comments Are Respected
+
+A `using` statement inside a `<# ... #>` block comment is ignored by every import operation, so a deliberately disabled import stays disabled: it is not counted as already present, not hoisted by **Optimize Imports**, and never written into. Nested block comments and the indented `<#>` form are handled, and a `<#` inside a `#` line comment does not open one.
+
+Files saved with Windows line endings keep them. Imports, the blank line after the import block, and the document body are all written with the line ending the file already uses.
+
 ---
 
 ## Command Palette
 
-Available commands (`Ctrl+Shift+P`):
+Available commands (`Ctrl+Shift+P`). Every command is grouped under the **Verse Auto Imports** category, so typing that name lists all of them together. The command IDs are all `verseAutoImports.*` and are stable, so keybindings and tasks that reference them keep working across versions.
 
 ### Import Management
 
 | Command | Description |
 |---------|-------------|
-| **Verse: Optimize Imports** | Sort and organize all imports in current file |
-| **Verse: Add Import** | Add a specific import (used by quick fixes) |
+| **Verse Auto Imports: Optimize Imports** | Sort and organize all imports in current file |
+| **Verse Auto Imports: Add Import** | Add a specific import (used by quick fixes) |
 
 ### Path Conversion
 
 | Command | Description |
 |---------|-------------|
-| **Verse: Use Absolute Path** | Convert a single import to absolute path format |
-| **Verse: Use Absolute Paths for All** | Convert all relative imports to absolute paths |
-| **Verse: Use Relative Path** | Convert a single import to relative path format |
-| **Verse: Use Relative Paths for All** | Convert all absolute path imports to relative paths |
+| **Verse Auto Imports: Use Absolute Path** | Convert a single import to absolute path format |
+| **Verse Auto Imports: Use Absolute Paths for All** | Convert all relative imports to absolute paths |
+| **Verse Auto Imports: Use Relative Path** | Convert a single import to relative path format |
+| **Verse Auto Imports: Use Relative Paths for All** | Convert all absolute path imports to relative paths |
 
 ### Toggle Settings
 
 | Command | Description |
 |---------|-------------|
-| **Verse: Toggle Auto Import** | Enable/disable automatic importing |
-| **Verse: Toggle Preserve Import Locations** | Toggle between preserving or consolidating imports |
-| **Verse: Toggle Import Syntax** | Switch between curly and dot import syntax |
-| **Verse: Toggle Digest Files** | Enable/disable digest file lookup |
-| **Verse: Toggle Path Conversion Helper** | Show/hide path conversion CodeLens |
+| **Verse Auto Imports: Toggle Auto Import** | Enable/disable automatic importing |
+| **Verse Auto Imports: Toggle Preserve Import Locations** | Toggle between preserving or consolidating imports |
+| **Verse Auto Imports: Toggle Import Syntax** | Switch between curly and dot import syntax |
+| **Verse Auto Imports: Toggle Digest Files** | Enable/disable digest file lookup |
+| **Verse Auto Imports: Toggle Path Conversion Helper** | Show/hide path conversion CodeLens |
 
 ### Auto Import Control
 
 | Command | Description |
 |---------|-------------|
-| **Verse: Snooze Auto Import** | Pause auto-imports for 5 minutes |
-| **Verse: Cancel Snooze** | Resume auto-imports before snooze expires |
+| **Verse Auto Imports: Snooze Auto Import** | Pause auto-imports for 5 minutes |
+| **Verse Auto Imports: Cancel Snooze** | Resume auto-imports before snooze expires |
+
+A snooze is held **in memory only** and never writes to your settings. While one is active the status menu shows `Snoozed (M:SS)` on the Auto Import row. Reloading the window or restarting VS Code ends the snooze rather than extending it.
 
 ### Cache Management
 
 | Command | Description |
 |---------|-------------|
-| **Verse: Rebuild Project Path Cache** | Force a complete cache rebuild |
-| **Verse: Show Cache Status** | View cache statistics and health |
+| **Verse Auto Imports: Rebuild Project Path Cache** | Force a complete cache rebuild |
+| **Verse Auto Imports: Clear Project Path Cache** | Wipe the in-memory cache and its persisted copy without rebuilding, so the next lookup starts cold |
+| **Verse Auto Imports: Show Cache Status** | View cache statistics and health |
 
 ### Utilities
 
 | Command | Description |
 |---------|-------------|
-| **Verse: Show Quick Menu** | Open the status bar quick menu |
-| **Verse: Export Debug Logs** | Export debug logs to a file for troubleshooting |
+| **Verse Auto Imports: Show Quick Menu** | Open the status bar quick menu |
+| **Verse Auto Imports: Export Debug Logs** | Export debug logs to a file for troubleshooting |
+| **Verse Auto Imports: Capture Diagnostics Corpus** | Export the verbatim compiler diagnostics of open Verse files to JSON, for maintaining the message-format regression corpus |
 
 ---
 
@@ -331,7 +355,7 @@ Changes are debounced (500ms) to avoid excessive updates during rapid saves.
 To force a complete cache rebuild, use the Command Palette:
 
 1. Press `Ctrl+Shift+P`
-2. Search for "Verse: Rebuild Path Cache"
+2. Search for "Verse Auto Imports: Rebuild Project Path Cache"
 3. Wait for the rebuild to complete
 
 ### Cache Statistics
@@ -339,7 +363,7 @@ To force a complete cache rebuild, use the Command Palette:
 View cache statistics using the Command Palette:
 
 1. Press `Ctrl+Shift+P`
-2. Search for "Verse: Show Cache Status"
+2. Search for "Verse Auto Imports: Show Cache Status"
 3. View module count, entry count, and cache age
 
 Or view detailed logs in the Output panel:

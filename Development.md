@@ -7,7 +7,7 @@ This page covers development tasks for maintaining the Verse Auto Imports extens
 - [Updating Digest Files](#updating-digest-files)
 - [Building the Extension](#building-the-extension)
 - [Testing](#testing)
-- [Publishing](#publishing)
+- [Releasing](#releasing)
 
 ---
 
@@ -151,10 +151,11 @@ creative_device<public> := class<concrete>(creative_object_interface):
 ```
 
 The parser extracts:
-- Module paths from `# Module import path:` comments
 - Class, struct, interface, enum declarations
 - Function and variable declarations
-- Only `<public>` declarations are included
+- Only `<public>` declarations are included, in any specifier order — `<native><public>` is recognized the same as `<public>`
+
+Module scope is derived from **indentation**, not from ambient state. A pending `# Module import path:` comment applies to the next module only; after that, resolution falls back to a `(/path:)` scope qualifier, then the enclosing module, then the file's root domain. This is what keeps a comment from leaking onto later comment-less modules.
 
 ---
 
@@ -177,6 +178,35 @@ npm run vscode:prepublish   # Full build with digest parsing
 
 ## Testing
 
+### Unit Tests
+
+Jest with ts-jest. The `vscode` module is mocked at `src/__mocks__/vscode.ts`, so these run without a VS Code runtime. Tests live in `__tests__/` directories beside the code they cover.
+
+```bash
+npm test                    # whole suite
+npx jest path/to.test.ts    # one file
+```
+
+Any bug fix in pure logic (extractors, formatters, parsers) should come with a regression test.
+
+### Integration Tests
+
+A second layer runs inside a real extension host, compiled separately via `tsconfig.integration.json` from `src/test-integration/`:
+
+```bash
+npm run test:integration        # against the compiled extension
+npm run test:integration:vsix   # against a packaged VSIX
+```
+
+### Formatting
+
+Prettier formats all TypeScript at 4-space indentation (config in `.prettierrc.json`). CI fails on unformatted code:
+
+```bash
+npm run format          # write
+npm run format:check    # verify, as CI does
+```
+
 ### Manual Testing
 
 1. Press F5 in VS Code to launch the Extension Development Host
@@ -187,47 +217,30 @@ npm run vscode:prepublish   # Full build with digest parsing
    - Path conversion CodeLens works
    - Digest-based suggestions (if enabled)
 
-### Pre-publish Validation
-
-```bash
-node final-pre-publish-test.js
-```
-
-This validates:
-- Multi-option parsing edge cases
-- Namespace extraction logic
-- Configuration defaults
-- TypeScript compilation
-
 ---
 
-## Publishing
+## Releasing
 
-### Create VSIX Package
+Releasing is automated. Nobody runs `vsce publish` by hand — the only manual step is publishing the draft release, and that is deliberate, because a Marketplace version cannot be unpublished, only superseded.
+
+### The flow
+
+1. **Open a release PR** on a `chore/release-vX.Y.Z` branch that bumps `version` in `package.json`, refreshes the lockfile with `npm install --package-lock-only`, and assembles the changelog.
+2. **Squash-merge it into `main`.** Squash is the only merge method the `Default Branch` ruleset allows.
+3. **`release-draft.yml` fires on the push to `main`**, notices the version is new, and creates a **draft** GitHub Release with that version's changelog section as the notes. No git tag exists yet — GitHub holds the tag name on the draft and only creates it on publish.
+4. **Publish the draft.** That is the manual gate.
+5. **`publish.yml` fires on the `release: published` event**, packages the VSIX, ships it to the Marketplace, and announces on Discord.
+
+### Changelog entries
+
+Do not edit `CHANGELOG.md` directly for a pending change. Each user-facing change gets its own fragment file at `changelog.d/<key>.<category>.md`, holding the entry prose only — no leading `- `, no `([#N])` tag, no link definition. The key is the tracked issue number or a short slug; the category is one of the Keep a Changelog six, lowercase.
+
+Release assembly folds every fragment into one dated section, generates the issue links and the compare link, and deletes the fragments it consumed. One file per change is what stops parallel branches conflicting on a single shared file.
+
+### Building a VSIX locally
 
 ```bash
 vsce package
 ```
 
-This creates a `.vsix` file that can be:
-- Installed locally via `Extensions: Install from VSIX...`
-- Uploaded to the VS Code Marketplace
-
-### Publish to Marketplace
-
-```bash
-vsce publish
-```
-
-Requires authentication with a Personal Access Token (PAT) from Azure DevOps.
-
-### Version Bumping
-
-Update version in `package.json` before publishing:
-```json
-{
-  "version": "0.7.0"
-}
-```
-
-Update `CHANGELOG.md` with release notes following the Keep a Changelog format.
+Useful for installing a build via `Extensions: Install from VSIX...` or attaching one to a PR for testing. CI already produces this artifact for every pull request.
