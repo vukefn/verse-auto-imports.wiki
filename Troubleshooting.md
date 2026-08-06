@@ -35,7 +35,7 @@ View extension logs for error messages:
 
 ### 4. Check Extension Status
 
-Look for "Auto Imports" in the VS Code status bar (bottom). Click it to access the status menu and verify the extension is enabled.
+Look for "Verse Auto Imports" in the VS Code status bar (bottom). Click it to access the status menu and verify the extension is enabled.
 
 ### 5. Reload Window
 
@@ -214,7 +214,7 @@ Shows all messages including TRACE and DEBUG:
 
 To share logs when reporting issues:
 
-1. Click "Auto Imports" in the status bar
+1. Click "Verse Auto Imports" in the status bar
 2. Go to `Utilities`
 3. Click `Export Debug Logs`
 
@@ -225,7 +225,7 @@ To share logs when reporting issues:
 Still having issues?
 
 - **GitHub Issues:** [Report a bug](https://github.com/VukeFN/verse-auto-imports/issues)
-- **Discussions:** [Ask questions](https://github.com/VukeFN/verse-auto-imports/discussions)
+- **Discord:** [Ask questions](https://discord.gg/yw5cT2Yu3h)
 
 When reporting issues, please include:
 - VS Code version

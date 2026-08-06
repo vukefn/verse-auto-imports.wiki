@@ -56,4 +56,4 @@ Found a bug or want to contribute? We welcome issues and pull requests!
 
 - **GitHub Repository:** [verse-auto-imports](https://github.com/VukeFN/verse-auto-imports)
 - **Issues:** Report bugs and request features
-- **Discussions:** Share ideas and get help
+- **Discord:** [Join our community](https://discord.gg/yw5cT2Yu3h) to share ideas and get help

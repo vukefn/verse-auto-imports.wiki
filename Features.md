@@ -137,7 +137,7 @@ The extension properly handles Verse's dot notation for nested modules:
 
 - `using { HUD.Textures }` searches for `Textures` module in `HUD` folder
 - `using { UI.Components.Button }` searches for `Button` in `UI/Components` path
-- Converts to full paths like `/vuke@fortnite.com/Project/HUD/Textures`
+- Converts to full paths like `/creator@fortnite.com/Project/HUD/Textures`
 
 ### Module Detection
 
@@ -160,7 +160,7 @@ These modules won't show the conversion CodeLens as they don't need to be conver
 
 If you prefer not to see the path conversion options when hovering:
 
-1. Open the Status Bar menu (click "Auto Imports" in status bar)
+1. Open the Status Bar menu (click "Verse Auto Imports" in status bar)
 2. Toggle "Path Conversion Helper" off
 3. Or search for "Path Conversion" in VS Code settings (`Ctrl+,`)
 
