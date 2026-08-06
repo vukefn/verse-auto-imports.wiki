@@ -34,7 +34,7 @@ Command IDs are stable across versions, so keybindings and tasks that reference 
 | **Use Relative Path** | `verseAutoImports.convertToRelativePath` | Convert a single import to relative path format |
 | **Use Relative Paths for All** | `verseAutoImports.convertAllToRelativePath` | Convert all absolute path imports to relative paths |
 
-See [Features](Features#path-conversion) for how conversion resolves module paths.
+See [Path Conversion](Path-Conversion) for how conversion resolves module paths.
 
 ---
 
@@ -75,7 +75,7 @@ These commands have no equivalent in the status bar menu; the palette is the onl
 | **Clear Project Path Cache** | `verseAutoImports.clearPathCache` | Wipe the in-memory cache and its persisted copy without rebuilding, so the next lookup starts cold |
 | **Show Cache Status** | `verseAutoImports.showCacheStatus` | View cache statistics and health |
 
-See [Features](Features#path-tree-caching) for what the cache holds, and [Troubleshooting](Troubleshooting#cache-issues) for when to reach for these.
+See [Path Tree Caching](Path-Tree-Caching) for what the cache holds, and [Troubleshooting](Troubleshooting#cache-issues) for when to reach for these.
 
 ---
 

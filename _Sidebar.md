@@ -1,10 +1,21 @@
 ## Navigation
 
 - [Home](Home)
+
+**How it works**
+
 - [Features](Features)
+- [Path Conversion](Path-Conversion)
+- [Path Tree Caching](Path-Tree-Caching)
+
+**Reference**
+
 - [Commands](Commands)
 - [Status Bar Menu](Status-Bar-Menu)
 - [Configuration](Configuration)
+
+**Help**
+
 - [Troubleshooting](Troubleshooting)
 - [Development](Development)
 

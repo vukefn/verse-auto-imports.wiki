@@ -102,6 +102,8 @@ Options:
 
 ## Path Conversion Issues
 
+How conversion resolves modules is described on the [Path Conversion](Path-Conversion) page.
+
 ### Module Not Found
 
 If "Use absolute path" doesn't find your module:
@@ -137,6 +139,8 @@ If the path conversion options don't appear:
 ---
 
 ## Cache Issues
+
+What the cache holds and how it invalidates is described on the [Path Tree Caching](Path-Tree-Caching) page.
 
 ### Stale Cache
 
