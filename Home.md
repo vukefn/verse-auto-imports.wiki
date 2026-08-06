@@ -7,6 +7,8 @@ Stop manually managing imports in your Verse code. This extension automatically 
 ## Quick Navigation
 
 - **[Features](Features)** - Detailed guide to all features
+- **[Commands](Commands)** - Every command, its ID, and how to bind one to a key
+- **[Status Bar Menu](Status-Bar-Menu)** - The quick menu and what each toggle changes
 - **[Configuration](Configuration)** - Complete settings reference
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
 - **[Development](Development)** - Updating digest files and contributing

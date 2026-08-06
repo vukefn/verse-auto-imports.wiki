@@ -160,7 +160,7 @@ These modules won't show the conversion CodeLens as they don't need to be conver
 
 If you prefer not to see the path conversion options when hovering:
 
-1. Open the Status Bar menu (click "Verse Auto Imports" in status bar)
+1. Open the [Status Bar Menu](Status-Bar-Menu) (click "Verse Auto Imports" in the status bar)
 2. Toggle "Path Conversion Helper" off
 3. Or search for "Path Conversion" in VS Code settings (`Ctrl+,`)
 
@@ -214,58 +214,7 @@ Files saved with Windows line endings keep them. Imports, the blank line after t
 
 ## Command Palette
 
-Available commands (`Ctrl+Shift+P`). Every command is grouped under the **Verse Auto Imports** category, so typing that name lists all of them together. The command IDs are all `verseAutoImports.*` and are stable, so keybindings and tasks that reference them keep working across versions.
-
-### Import Management
-
-| Command | Description |
-|---------|-------------|
-| **Verse Auto Imports: Optimize Imports** | Sort and organize all imports in current file |
-| **Verse Auto Imports: Add Import** | Add a specific import (used by quick fixes) |
-
-### Path Conversion
-
-| Command | Description |
-|---------|-------------|
-| **Verse Auto Imports: Use Absolute Path** | Convert a single import to absolute path format |
-| **Verse Auto Imports: Use Absolute Paths for All** | Convert all relative imports to absolute paths |
-| **Verse Auto Imports: Use Relative Path** | Convert a single import to relative path format |
-| **Verse Auto Imports: Use Relative Paths for All** | Convert all absolute path imports to relative paths |
-
-### Toggle Settings
-
-| Command | Description |
-|---------|-------------|
-| **Verse Auto Imports: Toggle Auto Import** | Enable/disable automatic importing |
-| **Verse Auto Imports: Toggle Preserve Import Locations** | Toggle between preserving or consolidating imports |
-| **Verse Auto Imports: Toggle Import Syntax** | Switch between curly and dot import syntax |
-| **Verse Auto Imports: Toggle Digest Files** | Enable/disable digest file lookup |
-| **Verse Auto Imports: Toggle Path Conversion Helper** | Show/hide path conversion CodeLens |
-
-### Auto Import Control
-
-| Command | Description |
-|---------|-------------|
-| **Verse Auto Imports: Snooze Auto Import** | Pause auto-imports for 5 minutes |
-| **Verse Auto Imports: Cancel Snooze** | Resume auto-imports before snooze expires |
-
-A snooze is held **in memory only** and never writes to your settings. While one is active the status menu shows `Snoozed (M:SS)` on the Auto Import row. Reloading the window or restarting VS Code ends the snooze rather than extending it.
-
-### Cache Management
-
-| Command | Description |
-|---------|-------------|
-| **Verse Auto Imports: Rebuild Project Path Cache** | Force a complete cache rebuild |
-| **Verse Auto Imports: Clear Project Path Cache** | Wipe the in-memory cache and its persisted copy without rebuilding, so the next lookup starts cold |
-| **Verse Auto Imports: Show Cache Status** | View cache statistics and health |
-
-### Utilities
-
-| Command | Description |
-|---------|-------------|
-| **Verse Auto Imports: Show Quick Menu** | Open the status bar quick menu |
-| **Verse Auto Imports: Export Debug Logs** | Export debug logs to a file for troubleshooting |
-| **Verse Auto Imports: Capture Diagnostics Corpus** | Export the verbatim compiler diagnostics of open Verse files to JSON, for maintaining the message-format regression corpus |
+Every command, its ID, and a keybinding example are on the [Commands](Commands) page. The toggles among them are also reachable from the [Status Bar Menu](Status-Bar-Menu).
 
 ---
 

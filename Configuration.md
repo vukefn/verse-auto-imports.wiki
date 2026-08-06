@@ -125,7 +125,7 @@ Absolute/relative path conversion settings:
 |---------|---------|-------------|
 | `pathConversion.enableCodeLens` | `true` | Show CodeLens actions to convert paths |
 | `pathConversion.codeLensVisibility` | `"hover"` | When to show CodeLens: `"hover"` or `"always"` |
-| `pathConversion.codeLensHideDelay` | `1000` | Milliseconds before hiding CodeLens after leaving hover (hover mode) |
+| `pathConversion.codeLensHideDelay` | `1000` | Milliseconds before hiding CodeLens after leaving hover (hover mode). Accepts 500-10000 |
 | `pathConversion.scanDepth` | `5` | Max directory depth for module scanning |
 
 ---
@@ -138,6 +138,22 @@ Absolute/relative path conversion settings:
 |---------|---------|-------------|
 | `experimental.useDigestFiles` | `false` | Use digest files for suggestions |
 | `experimental.unknownIdentifierResolution` | `"disabled"` | Resolution strategy for unknown IDs |
+
+### Unknown Identifier Resolution Strategies
+
+`useDigestFiles` enables digest lookup; this setting decides how far the extension goes when an identifier is not found in a compiler suggestion.
+
+```json
+{
+    "verseAutoImports.experimental.unknownIdentifierResolution": "digest_only"
+}
+```
+
+| Value | Description |
+|-------|-------------|
+| `"disabled"` | No unknown identifier resolution (default) |
+| `"digest_only"` | Look the identifier up in the digest files only. The conservative choice: a suggestion is offered only when the identifier genuinely exists in the API surface |
+| `"digest_and_inference"` | Digest lookup plus pattern-based guessing for identifiers the digests do not contain. Widest coverage, and the most likely to guess wrong |
 
 ---
 

@@ -7,6 +7,7 @@ This page covers development tasks for maintaining the Verse Auto Imports extens
 - [Updating Digest Files](#updating-digest-files)
 - [Building the Extension](#building-the-extension)
 - [Testing](#testing)
+- [Contributing](#contributing)
 - [Releasing](#releasing)
 
 ---
@@ -216,6 +217,40 @@ npm run format:check    # verify, as CI does
    - Quick fixes appear for ambiguous imports
    - Path conversion CodeLens works
    - Digest-based suggestions (if enabled)
+
+---
+
+## Contributing
+
+Issues and pull requests are welcome. The repository follows GitHub Flow: `main` is the only long-lived branch, and every change branches from it and returns by pull request.
+
+### Branching
+
+Branch from `main` using one of the established prefixes, and open the PR back into `main`:
+
+`feature/` `fix/` `chore/` `docs/` `test/` `refactor/`
+
+A hotfix is just a `fix/` branch; it needs no special path. Because PRs target the default branch, writing `Closes #N` in the PR body genuinely links and closes the issue.
+
+### Before opening a PR
+
+```bash
+npm run format         # Prettier, 4-space; CI fails on unformatted code
+npm run compile        # tsc
+npm test               # jest
+```
+
+A bug fix in pure logic — extractors, formatters, parsers — should come with a regression test. Those run without the VS Code runtime, so they are cheap to add and cheap to keep.
+
+### Changelog
+
+Any user-facing change needs a changelog fragment rather than an edit to `CHANGELOG.md`. Add one file at `changelog.d/<key>.<category>.md` containing the entry prose only — no leading `- `, no `([#N])` tag, no link definition, since release assembly generates all three. The key is the issue number, or a short slug when nothing tracks the change; the category is one of the Keep a Changelog six, lowercase.
+
+Purely internal changes — refactors, test-only work, CI tweaks — do not need a fragment.
+
+### Merging
+
+Every PR into `main` is squash-merged, so a branch lands as exactly one commit. This is enforced by the `Default Branch` ruleset, not just convention, and the release tooling depends on it when it reads the commit range for a new version.
 
 ---
 

@@ -35,7 +35,7 @@ View extension logs for error messages:
 
 ### 4. Check Extension Status
 
-Look for "Verse Auto Imports" in the VS Code status bar (bottom). Click it to access the status menu and verify the extension is enabled.
+Look for "Verse Auto Imports" in the VS Code status bar (bottom). Click it to open the [Status Bar Menu](Status-Bar-Menu) and verify the extension is enabled.
 
 ### 5. Reload Window
 

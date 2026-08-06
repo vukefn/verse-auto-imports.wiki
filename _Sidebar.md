@@ -2,6 +2,8 @@
 
 - [Home](Home)
 - [Features](Features)
+- [Commands](Commands)
+- [Status Bar Menu](Status-Bar-Menu)
 - [Configuration](Configuration)
 - [Troubleshooting](Troubleshooting)
 - [Development](Development)
