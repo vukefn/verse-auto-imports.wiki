@@ -36,7 +36,7 @@ Control how imports are handled:
 | `behavior.preserveImportLocations` | `true` | Keep existing imports where they are |
 | `behavior.sortImportsAlphabetically` | `true` | Sort imports by rank (absolute paths, then bare local, then dotted local) rather than plain alphabetical order, because Verse import order is semantic |
 | `behavior.importGrouping` | `"none"` | Group digest vs local imports |
-| `behavior.emptyLinesAfterImports` | `1` | Number of empty lines after imports (0-5) |
+| `behavior.emptyLinesAfterImports` | `1` | Number of empty lines after imports (-1 to 5; `-1` leaves the existing spacing untouched) |
 | `behavior.multiOptionStrategy` | `"quickfix"` | How to handle multiple import options |
 | `behavior.ambiguousImports` | `{...}` | Preferred paths for ambiguous classes |
 | `behavior.digestImportPrefixes` | `[...]` | Path prefixes that identify digest imports |
@@ -80,11 +80,14 @@ Control the spacing between imports and code:
 
 | Value | Description |
 |-------|-------------|
+| `-1` | Leave the spacing after the imports exactly as you wrote it |
 | `0` | No empty line between imports and code |
 | `1` | One empty line (default, recommended) |
 | `2-5` | Multiple empty lines for additional visual separation |
 
-This setting is automatically applied:
+At `0` the extension deletes the empty lines after your imports; use `-1` if what you want is for it to stop adjusting the spacing at all.
+
+Every value except `-1` is automatically applied:
 - When saving files
 - When adding new imports (auto-import or quick fix)
 - When running "Optimize Imports" command
