@@ -22,7 +22,24 @@ Core functionality settings:
 |---------|---------|-------------|
 | `general.autoImport` | `true` | Enable/disable automatic importing |
 | `general.autoImportDebounceDelay` | `3000` | Debounce delay (ms) - waits this long after you stop typing before auto-importing |
+| `general.autoImportScope` | `"allFiles"` | Which documents automatic imports may edit |
 | `general.diagnosticDelay` | `1000` | [Deprecated - use autoImportDebounceDelay] Delay (ms) before processing errors |
+
+### Auto Import Scope
+
+Bounds which files an automatic import is allowed to edit. Quick fixes and CodeLens are unaffected by this setting and stay available everywhere.
+
+```json
+{
+    "verseAutoImports.general.autoImportScope": "allFiles"
+}
+```
+
+| Value | Description |
+|-------|-------------|
+| `"allFiles"` | Edit any project file the compiler reports an error for, including files you never opened (default) |
+| `"openFiles"` | Restrict edits to documents you have open |
+| `"activeFile"` | Restrict edits to the editor you were working in when the compiler reported the error |
 
 ---
 
@@ -87,6 +104,8 @@ Control the spacing between imports and code:
 
 At `0` the extension deletes the empty lines after your imports; use `-1` if what you want is for it to stop adjusting the spacing at all.
 
+The value is a whole number of lines. A fractional value already saved in your settings rounds to the nearest whole number.
+
 Every value except `-1` is automatically applied:
 - When saving files
 - When adding new imports (auto-import or quick fix)
@@ -129,7 +148,6 @@ Absolute/relative path conversion settings:
 | `pathConversion.enableCodeLens` | `true` | Show CodeLens actions to convert paths |
 | `pathConversion.codeLensVisibility` | `"hover"` | When to show CodeLens: `"hover"` or `"always"` |
 | `pathConversion.codeLensHideDelay` | `1000` | Milliseconds before hiding CodeLens after leaving hover (hover mode). Accepts 500-10000 |
-| `pathConversion.scanDepth` | `5` | Max directory depth for module scanning |
 
 ---
 
@@ -140,23 +158,6 @@ Absolute/relative path conversion settings:
 | Setting | Default | Description |
 |---------|---------|-------------|
 | `experimental.useDigestFiles` | `false` | Use digest files for suggestions |
-| `experimental.unknownIdentifierResolution` | `"disabled"` | Resolution strategy for unknown IDs |
-
-### Unknown Identifier Resolution Strategies
-
-`useDigestFiles` enables digest lookup; this setting decides how far the extension goes when an identifier is not found in a compiler suggestion.
-
-```json
-{
-    "verseAutoImports.experimental.unknownIdentifierResolution": "digest_only"
-}
-```
-
-| Value | Description |
-|-------|-------------|
-| `"disabled"` | No unknown identifier resolution (default) |
-| `"digest_only"` | Look the identifier up in the digest files only. The conservative choice: a suggestion is offered only when the identifier genuinely exists in the API surface |
-| `"digest_and_inference"` | Digest lookup plus pattern-based guessing for identifiers the digests do not contain. Widest coverage, and the most likely to guess wrong |
 
 ---
 
@@ -184,7 +185,7 @@ The cache stores parsed identifiers from all `.verse` files in your project:
 
 | Setting | Description |
 |---------|-------------|
-| `enableProjectCache` | When enabled, the extension builds and maintains a path tree of your project for faster lookups |
+| `enableProjectCache` | When enabled, the extension builds and maintains a path tree of your project for faster lookups. Turning it off drops any stored cache and makes the rebuild, clear and status commands report the cache as off; changing it offers the window reload it needs |
 | `autoRebuildOnStartup` | Forces a full cache rebuild when VS Code starts (slower startup but ensures fresh cache) |
 | `watcherDebounceMs` | How long to wait after file changes before updating the cache (prevents excessive updates during rapid saves) |
 
@@ -198,6 +199,7 @@ All settings with their full paths:
 {
     "verseAutoImports.general.autoImport": true,
     "verseAutoImports.general.autoImportDebounceDelay": 3000,
+    "verseAutoImports.general.autoImportScope": "allFiles",
     "verseAutoImports.general.diagnosticDelay": 1000,
     "verseAutoImports.behavior.importSyntax": "curly",
     "verseAutoImports.behavior.preserveImportLocations": true,
@@ -220,9 +222,7 @@ All settings with their full paths:
     "verseAutoImports.pathConversion.enableCodeLens": true,
     "verseAutoImports.pathConversion.codeLensVisibility": "hover",
     "verseAutoImports.pathConversion.codeLensHideDelay": 1000,
-    "verseAutoImports.pathConversion.scanDepth": 5,
     "verseAutoImports.experimental.useDigestFiles": false,
-    "verseAutoImports.experimental.unknownIdentifierResolution": "disabled",
     "verseAutoImports.cache.enableProjectCache": true,
     "verseAutoImports.cache.autoRebuildOnStartup": false,
     "verseAutoImports.cache.watcherDebounceMs": 500

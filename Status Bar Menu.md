@@ -72,7 +72,7 @@ The Auto Import row distinguishes **Disabled** from **Snoozed** deliberately. A 
 |------|--------------|
 | **Use Digest Files** | Enables digest-based suggestions for unknown identifiers |
 
-Digest lookup is opt-in and may not always suggest accurately. The related `experimental.unknownIdentifierResolution` strategy is not in this menu; set it in [Configuration](Configuration#experimental-features).
+Digest lookup is opt-in and may not always suggest accurately. See [Configuration](Configuration#experimental-features) for the setting behind this toggle.
 
 ---
 

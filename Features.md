@@ -190,8 +190,7 @@ Configure preferred modules for classes that exist in multiple places:
 
 ```json
 {
-    "verseAutoImports.experimental.useDigestFiles": true,
-    "verseAutoImports.experimental.unknownIdentifierResolution": "digest_and_inference"
+    "verseAutoImports.experimental.useDigestFiles": true
 }
 ```
 

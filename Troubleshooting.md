@@ -110,13 +110,6 @@ If "Use absolute path" doesn't find your module:
 
 1. Ensure the module exists in your project's `Content/` folder
 2. Check that your `.uefnproject` file is properly configured
-3. Increase the scan depth if needed:
-
-```json
-{
-    "verseAutoImports.pathConversion.scanDepth": 10
-}
-```
 
 ### CodeLens Not Showing
 

@@ -69,16 +69,15 @@ These modules won't show the conversion CodeLens as they don't need to be conver
 
 ## Settings
 
-Four settings govern this feature. See [Configuration](Configuration#path-conversion) for the full reference.
+Three settings govern this feature. See [Configuration](Configuration#path-conversion) for the full reference.
 
 | Setting | Default | Effect |
 |---------|---------|--------|
 | `pathConversion.enableCodeLens` | `true` | Whether the conversion actions appear at all |
 | `pathConversion.codeLensVisibility` | `"hover"` | `"hover"` shows them only while hovering; `"always"` keeps them visible |
 | `pathConversion.codeLensHideDelay` | `1000` | Milliseconds before hiding after the cursor leaves, in hover mode |
-| `pathConversion.scanDepth` | `5` | Maximum directory depth searched when detecting ambiguous module locations |
 
-If a module isn't found, raising `scanDepth` is the first thing to try — see [Troubleshooting](Troubleshooting#path-conversion-issues).
+If a module isn't found, see [Troubleshooting](Troubleshooting#path-conversion-issues).
 
 ---
 
