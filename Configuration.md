@@ -207,11 +207,7 @@ All settings with their full paths:
     "verseAutoImports.behavior.importGrouping": "none",
     "verseAutoImports.behavior.emptyLinesAfterImports": 1,
     "verseAutoImports.behavior.multiOptionStrategy": "quickfix",
-    "verseAutoImports.behavior.ambiguousImports": {
-        "vector3": "/UnrealEngine.com/Temporary/SpatialMath",
-        "vector2": "/UnrealEngine.com/Temporary/SpatialMath",
-        "rotation": "/UnrealEngine.com/Temporary/SpatialMath"
-    },
+    "verseAutoImports.behavior.ambiguousImports": {},
     "verseAutoImports.behavior.digestImportPrefixes": [
         "/Verse.org/",
         "/Fortnite.com/",
