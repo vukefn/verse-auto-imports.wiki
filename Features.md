@@ -8,6 +8,7 @@ This page provides detailed explanations of all Verse Auto Imports features.
 - [Asset Class Name Detection](#asset-class-name-detection)
 - [Legacy UEFN Project Structure Support](#legacy-uefn-project-structure-support)
 - [Multi-Option Quick Fixes](#multi-option-quick-fixes)
+- [Module Visibility](#module-visibility)
 - [Auto-Import Debouncing](#auto-import-debouncing)
 - [Path Conversion](#path-conversion)
 - [Manual Import Control](#manual-import-control)
@@ -80,6 +81,33 @@ MyComponent : some_component = some_component{}
 1. Hover over the error (red squiggly line)
 2. Click the lightbulb or press `Ctrl+.`
 3. Choose the import option you want
+
+---
+
+## Module Visibility
+
+A module in your own project that is not declared `<public>` cannot be reached from another module, and importing it fails with:
+
+> Invalid access of internal module `(/creator@fortnite.com/MyProject/Gadgets:)Tools` from module `/creator@fortnite.com/MyProject/Scripts`. Consider setting the module's access specifier to `<public>` to make it accessible from other modules within your project.
+
+A quick fix on that error writes the declaration for you:
+
+1. Hover over the error and press `Ctrl+.`
+2. Choose **Make module 'Tools' public**
+
+Where the module already has an explicit declaration, that declaration gains the `<public>` specifier in place. Where it has none — a folder is a module whether or not anything declares it — the declaration is written to [`definitions.verse`](Configuration#module-visibility) at the Content root, nesting the module chain so the path still resolves:
+
+```verse
+Gadgets := module:
+    Tools<public> := module {}
+```
+
+### When It Declines
+
+The quick fix refuses rather than applying half an edit, and names the module standing in the way:
+
+- **A module on the path is `scoped`, `epic_internal`, `private` or `protected`.** Making the target public would still not reach it, and overriding an access level someone chose deliberately is not the extension's call.
+- **The module is declared with a named access level.** It is reported rather than given a second specifier beside the first, which the compiler rejects.
 
 ---
 
@@ -181,6 +209,8 @@ Configure preferred modules for classes that exist in multiple places:
     }
 }
 ```
+
+No mappings ship by default, so this list is exactly what you put in it. A class with no entry is left to [`behavior.multiOptionStrategy`](Configuration#import-behavior), which offers the candidates as a quick fix unless you change it.
 
 ---
 

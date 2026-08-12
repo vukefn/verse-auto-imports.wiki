@@ -8,6 +8,7 @@ Settings are organized into logical sections for easier navigation. Access via `
 - [Import Behavior](#import-behavior)
 - [Quick Fix Settings](#quick-fix-settings)
 - [Path Conversion](#path-conversion)
+- [Module Visibility](#module-visibility)
 - [Experimental Features](#experimental-features)
 - [Cache Settings](#cache-settings)
 - [Full Configuration Reference](#full-configuration-reference)
@@ -55,7 +56,7 @@ Control how imports are handled:
 | `behavior.importGrouping` | `"none"` | Group digest vs local imports |
 | `behavior.emptyLinesAfterImports` | `1` | Number of empty lines after imports (-1 to 5; `-1` leaves the existing spacing untouched) |
 | `behavior.multiOptionStrategy` | `"quickfix"` | How to handle multiple import options |
-| `behavior.ambiguousImports` | `{...}` | Preferred paths for ambiguous classes |
+| `behavior.ambiguousImports` | `{}` | Preferred paths for ambiguous classes; empty by default, so the list is exactly what you configure |
 | `behavior.digestImportPrefixes` | `[...]` | Path prefixes that identify digest imports |
 
 ### Import Grouping Options
@@ -151,6 +152,18 @@ Absolute/relative path conversion settings:
 
 ---
 
+## Module Visibility
+
+Where the **Make Module Public** quick fix writes a declaration when the module has none:
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `moduleVisibility.definitionsFileName` | `"definitions.verse"` | Name of the file at the Content root that new `<public>` module declarations are written into |
+
+A module that already has an explicit declaration is edited where it stands, whatever this is set to. See [Module Visibility](Features#module-visibility) for the feature itself.
+
+---
+
 ## Experimental Features
 
 > **Warning:** These features are experimental and may not always provide accurate suggestions.
@@ -218,6 +231,7 @@ All settings with their full paths:
     "verseAutoImports.pathConversion.enableCodeLens": true,
     "verseAutoImports.pathConversion.codeLensVisibility": "hover",
     "verseAutoImports.pathConversion.codeLensHideDelay": 1000,
+    "verseAutoImports.moduleVisibility.definitionsFileName": "definitions.verse",
     "verseAutoImports.experimental.useDigestFiles": false,
     "verseAutoImports.cache.enableProjectCache": true,
     "verseAutoImports.cache.autoRebuildOnStartup": false,

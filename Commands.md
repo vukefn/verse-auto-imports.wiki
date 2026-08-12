@@ -2,7 +2,7 @@
 
 Most commands are available from the Command Palette (`Ctrl+Shift+P`) under the **Verse Auto Imports** category, so typing that name lists them together.
 
-Five commands need an argument the palette cannot supply, so they are reached from a quick fix or a CodeLens instead and no longer appear in the palette: **Add Import**, **Use Absolute Path**, **Use Absolute Paths for All**, **Use Relative Path** and **Use Relative Paths for All**. Their IDs still work from a keybinding or task that passes the argument.
+Six commands need an argument the palette cannot supply, so they are reached from a quick fix or a CodeLens instead and no longer appear in the palette: **Add Import**, **Use Absolute Path**, **Use Absolute Paths for All**, **Use Relative Path**, **Use Relative Paths for All** and **Make Module Public**. Their IDs still work from a keybinding or task that passes the argument.
 
 Command IDs are stable across versions, so keybindings and tasks that reference them keep working. The titles changed in v0.9.0 — the `Verse: ` prefix moved into the palette category — but no ID did.
 
@@ -10,6 +10,7 @@ Command IDs are stable across versions, so keybindings and tasks that reference 
 
 - [Import Management](#import-management)
 - [Path Conversion](#path-conversion)
+- [Module Visibility](#module-visibility)
 - [Toggle Settings](#toggle-settings)
 - [Auto Import Control](#auto-import-control)
 - [Cache Management](#cache-management)
@@ -39,6 +40,18 @@ All four are reached from the path conversion CodeLens, not the Command Palette.
 | **Use Relative Paths for All** | `verseAutoImports.convertAllToRelativePath` | Convert all absolute path imports to relative paths |
 
 See [Path Conversion](Path-Conversion) for how conversion resolves module paths.
+
+---
+
+## Module Visibility
+
+Reached from the quick fix on the compiler's inaccessible-module error, not the Command Palette.
+
+| Command | ID | Description |
+|---------|----|-------------|
+| **Make Module Public** | `verseAutoImports.makeModulePublic` | Declare an internal module `<public>` so another module can import it |
+
+See [Module Visibility](Features#module-visibility) for what it writes and when it declines.
 
 ---
 

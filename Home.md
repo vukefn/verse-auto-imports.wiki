@@ -41,6 +41,7 @@ if(MyCharacter := Player.GetFortCharacter[]){}
 - **Automatic Import Detection** - Detects missing imports in real-time as you code
 - **Multi-Option Quick Fixes** - Choose from multiple import options when VS Code finds ambiguous identifiers
 - **Full Path Conversion** - Convert relative imports to full path format with CodeLens
+- **Module Visibility** - Declare an internal module `<public>` from the compiler error that reports it
 - **Smart Error Recognition** - Enhanced pattern matching for various Verse compiler errors
 - **Path Tree Caching** - Fast identifier resolution with automatic cache updates
 - **Zero Configuration** - Works perfectly out of the box with sensible defaults

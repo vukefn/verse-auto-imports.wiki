@@ -13,6 +13,7 @@ using { /creator@fortnite.com/MyProject/ProjectFiles/Textures }
 ## Table of Contents
 
 - [How It Works](#how-it-works)
+- [What the Relative Form Is Measured Against](#what-the-relative-form-is-measured-against)
 - [Dot Notation Support](#dot-notation-support)
 - [Module Detection](#module-detection)
 - [Digest Modules](#digest-modules)
@@ -31,6 +32,22 @@ using { /creator@fortnite.com/MyProject/ProjectFiles/Textures }
 The extension automatically detects your project's Verse path from the `.uefnproject` file.
 
 Each of these actions is also a command; see [Path Conversion commands](Commands#path-conversion).
+
+---
+
+## What the Relative Form Is Measured Against
+
+"Use relative path" shortens the absolute path against **the module the file sits in**, which is the spelling the Verse compiler itself suggests — not against the project root.
+
+A file in `Content/Scripts` converting `/creator@fortnite.com/MyProject/Scripts/Gadgets/Tools` gets:
+
+```verse
+using { Gadgets.Tools }
+```
+
+and not the longer `Scripts.Gadgets.Tools` that measuring from the project root would produce.
+
+Where the target is the file's own module, or one that encloses it, the bare module name is written instead: whatever encloses that module encloses the file too, so the name alone reaches it.
 
 ---
 
