@@ -95,7 +95,7 @@ A quick fix on that error writes the declaration for you:
 1. Hover over the error and press `Ctrl+.`
 2. Choose **Make module 'Tools' public**
 
-Where the module already has an explicit declaration, that declaration gains the `<public>` specifier in place. Where it has none — a folder is a module whether or not anything declares it — the declaration is written to [`definitions.verse`](Configuration#module-visibility) at the Content root, nesting the module chain so the path still resolves:
+Where the module already has an explicit declaration, that declaration gains the `<public>` specifier in place. Where it has none — a folder is a module whether or not anything declares it — the declaration is written to [`_definitions.verse`](Configuration#module-visibility) at the Content root, nesting the module chain so the path still resolves:
 
 ```verse
 Gadgets := module:

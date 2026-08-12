@@ -158,7 +158,7 @@ Where the **Make Module Public** quick fix writes a declaration when the module 
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `moduleVisibility.definitionsFileName` | `"definitions.verse"` | Name of the file at the Content root that new `<public>` module declarations are written into |
+| `moduleVisibility.definitionsFileName` | `"_definitions.verse"` | Name of the file at the Content root that new `<public>` module declarations are written into |
 
 A module that already has an explicit declaration is edited where it stands, whatever this is set to. See [Module Visibility](Features#module-visibility) for the feature itself.
 
@@ -231,7 +231,7 @@ All settings with their full paths:
     "verseAutoImports.pathConversion.enableCodeLens": true,
     "verseAutoImports.pathConversion.codeLensVisibility": "hover",
     "verseAutoImports.pathConversion.codeLensHideDelay": 1000,
-    "verseAutoImports.moduleVisibility.definitionsFileName": "definitions.verse",
+    "verseAutoImports.moduleVisibility.definitionsFileName": "_definitions.verse",
     "verseAutoImports.experimental.useDigestFiles": false,
     "verseAutoImports.cache.enableProjectCache": true,
     "verseAutoImports.cache.autoRebuildOnStartup": false,
