@@ -5,6 +5,7 @@ The extension builds a path tree cache of your project's Verse declarations for 
 ## Table of Contents
 
 - [What Gets Cached](#what-gets-cached)
+- [What Is Not Cached](#what-is-not-cached)
 - [Supported Specifiers](#supported-specifiers)
 - [Cache Storage](#cache-storage)
 - [Automatic Invalidation](#automatic-invalidation)
@@ -26,6 +27,16 @@ The cache scans all `.verse` files in your project and extracts:
 - **Functions** - `FunctionName(params)<effects>:`
 - **Extension Methods** - `(Type:type).MethodName(params):`
 - **Variables** - `VariableName : type`
+
+---
+
+## What Is Not Cached
+
+A Verse block macro looks like a declaration to a line-by-line scan — `if (Cond):` has the same shape as a function, and `array:` the same shape as a variable. The scan rejects any line headed by one, so none of them reaches your import or completion candidates:
+
+`block` `loop` `if` `then` `else` `race` `rush` `sync` `branch` `defer` `spawn` `case` `for` `and` `or` `not` `option` `logic` `do` `array` `map` `assert` `let` `batch` `when` `first`
+
+Verse reserves every one of these, so none can name a declaration of yours and nothing real is lost by rejecting the line.
 
 ---
 
