@@ -15,6 +15,7 @@ using { /creator@fortnite.com/MyProject/ProjectFiles/Textures }
 - [How It Works](#how-it-works)
 - [What the Relative Form Is Measured Against](#what-the-relative-form-is-measured-against)
 - [When Conversion Declines](#when-conversion-declines)
+  - [Projects Above the Search Limit](#projects-above-the-search-limit)
 - [Dot Notation Support](#dot-notation-support)
 - [Module Detection](#module-detection)
 - [Digest Modules](#digest-modules)
@@ -60,6 +61,14 @@ The conversion overwrites an import that compiles today, so refusing is the safe
 
 Conversion also declines where there is no relative form to give — a built-in module, a path outside the project, a workspace with no `.uefnproject`, or an importing file the Content root does not hold.
 
+### Projects Above the Search Limit
+
+The search for a module declared in code reads at most 100 `.verse` files. A project holding more than that is reported once per run:
+
+> This project holds more than 100 .verse files, which is as many as the search for a declared module reads. Imports that need one are left alone rather than pointed at a module found in part of the project; write those absolute paths by hand.
+
+Imports needing that search are then left as they are. A sample of the project cannot answer either question the conversion depends on — a location it did not reach is missing from the list, and a namesake it did not reach is missing from the ambiguity — so a single match is no evidence the name is unambiguous. The notice is spent once for a whole document rather than repeated per import.
+
 ---
 
 ## Dot Notation Support
@@ -77,7 +86,7 @@ The extension properly handles Verse's dot notation for nested modules:
 The extension finds both:
 
 - **Implicit modules**: Every folder in Content/ is automatically a module
-- **Explicit modules**: Code-defined using `ModuleName := module:` syntax
+- **Explicit modules**: Code-defined using `ModuleName := module:` syntax, including one declared inside another module, which converts in both directions
 
 Resolution is backed by the [Path Tree Caching](Path-Tree-Caching) layer, which is why conversion stays fast in large projects.
 

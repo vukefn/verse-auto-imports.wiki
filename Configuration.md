@@ -11,6 +11,7 @@ Settings are organized into logical sections for easier navigation. Access via `
 - [Module Visibility](#module-visibility)
 - [Experimental Features](#experimental-features)
 - [Cache Settings](#cache-settings)
+- [Multi-Root Workspaces](#multi-root-workspaces)
 - [Full Configuration Reference](#full-configuration-reference)
 
 ---
@@ -24,7 +25,9 @@ Core functionality settings:
 | `general.autoImport` | `true` | Enable/disable automatic importing |
 | `general.autoImportDebounceDelay` | `3000` | Debounce delay (ms) - waits this long after you stop typing before auto-importing |
 | `general.autoImportScope` | `"allFiles"` | Which documents automatic imports may edit |
-| `general.diagnosticDelay` | `1000` | [Deprecated - use autoImportDebounceDelay] Delay (ms) before processing errors |
+| `general.diagnosticDelay` | `1000` | Deprecated - use `autoImportDebounceDelay`. Delay (ms) before processing errors |
+
+`general.diagnosticDelay` is marked deprecated to VS Code itself, so the settings editor leaves it out of the list unless you have set it, and flags the value with the replacement's name where you have. A value you set explicitly is still honored while `autoImportDebounceDelay` is unset.
 
 ### Auto Import Scope
 
@@ -203,6 +206,32 @@ The cache stores parsed identifiers from all `.verse` files in your project:
 | `enableProjectCache` | When enabled, the extension builds and maintains a path tree of your project for faster lookups. Turning it off drops any stored cache and makes the rebuild, clear and status commands report the cache as off; changing it offers the window reload it needs |
 | `autoRebuildOnStartup` | Forces a full cache rebuild when VS Code starts (slower startup but ensures fresh cache) |
 | `watcherDebounceMs` | How long to wait after file changes before updating the cache (prevents excessive updates during rapid saves) |
+
+---
+
+## Multi-Root Workspaces
+
+A workspace with several folders can set some of these settings per folder, and the extension reads the value belonging to the folder the edited file sits in — not the first folder's. The rest are read once for the window.
+
+**Per folder:**
+
+| Setting | Read from |
+|---------|-----------|
+| `general.autoImport` | the folder holding the file |
+| `behavior.importSyntax` | the folder holding the file |
+| `behavior.preserveImportLocations` | the folder holding the file |
+| `behavior.sortImportsAlphabetically` | the folder holding the file |
+| `behavior.importGrouping` | the folder holding the file |
+| `behavior.emptyLinesAfterImports` | the folder holding the file |
+| `behavior.multiOptionStrategy` | the folder holding the file |
+| `quickFix.sortAlphabetically` | the folder holding the file |
+| `quickFix.showDescriptions` | the folder holding the file |
+| `pathConversion.enableCodeLens` | the folder holding the file |
+| `moduleVisibility.definitionsFileName` | the folder holding the file |
+
+**Once for the window:** everything under `cache.`, `experimental.useDigestFiles`, `behavior.ambiguousImports`, `behavior.digestImportPrefixes`, `general.autoImportDebounceDelay`, `general.autoImportScope`, `general.diagnosticDelay`, `pathConversion.codeLensVisibility` and `pathConversion.codeLensHideDelay`.
+
+So two folders can use different import syntax, different grouping, or a different definitions file name, and each file is written the way its own folder asks for. The quick fix menu labels an import in that folder's syntax as well, matching the text it inserts.
 
 ---
 

@@ -84,6 +84,8 @@ MyComponent : some_component = some_component{}
 2. Click the lightbulb or press `Ctrl+.`
 3. Choose the import option you want
 
+Each option is labelled in the import syntax that applies to the file you are editing, which in a [multi-root workspace](Configuration#multi-root-workspaces) is the one its own folder sets — so the label matches the text the fix inserts.
+
 ---
 
 ## Module Visibility
@@ -106,6 +108,8 @@ Where the module already has an explicit declaration, that declaration gains the
 Gadgets := module:
     Tools<public> := module {}
 ```
+
+In a workspace with several folders, the file written is the one belonging to the folder holding the edited file, under that folder's own [`definitionsFileName`](Configuration#multi-root-workspaces) where it overrides the default.
 
 ### When It Declines
 
@@ -193,6 +197,8 @@ A new import is ranked against the whole file, not against one block, so it land
 
 Where a file opens with a comment run — a licence, an attribution, a description of what the file is — a new import is written **below** it rather than above it, on every configuration. A run of blank lines alone is not a header.
 
+A new import is never written into a position that would change what it belongs to: not inside an indented module body, where it would apply to that module instead of the file, and not inside a block comment left unterminated, where it would be commented out and so silently written again on every later compile.
+
 ### Comments Are Respected
 
 A `using` statement inside a `<# ... #>` block comment is ignored by every import operation, so a deliberately disabled import stays disabled: it is not counted as already present, not hoisted by **Optimize Imports**, and never written into. Nested block comments and the indented `<#>` form are handled.
@@ -272,7 +278,9 @@ No mappings ship by default, so this list is exactly what you put in it. A class
 }
 ```
 
-Where an identifier is declared by more than one bundled module, every one of them is offered as a quick fix rather than one being chosen for you. An identifier that exists only as a member of a parametric type, such as `Name` or `AddMember`, is not treated as a module member at all, so it no longer produces an import that does not fix the error.
+Where an identifier is declared by more than one bundled module, every one of them is offered as a quick fix rather than one being chosen for you. The list is led by the live module, so the SpatialMath and input surfaces offer their current path ahead of the deprecated `/UnrealEngine.com` spelling of the same name.
+
+An identifier that exists only as a member of a parametric type, such as `Name` or `AddMember`, is not treated as a module member at all, so it no longer produces an import that does not fix the error.
 
 > **Note:** These features are experimental and may not always provide accurate suggestions.
 
