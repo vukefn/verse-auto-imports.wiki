@@ -13,6 +13,8 @@ This page provides detailed explanations of all Verse Auto Imports features.
 - [Path Conversion](#path-conversion)
 - [Manual Import Control](#manual-import-control)
 - [Import Location Control](#import-location-control)
+- [Organize Imports](#organize-imports)
+- [Edits Are Checked Before They Are Written](#edits-are-checked-before-they-are-written)
 - [Command Palette](#command-palette)
 - [Ambiguous Import Handling](#ambiguous-import-handling)
 - [Experimental Features](#experimental-features)
@@ -94,6 +96,9 @@ A quick fix on that error writes the declaration for you:
 
 1. Hover over the error and press `Ctrl+.`
 2. Choose **Make module 'Tools' public**
+3. VS Code opens its refactor preview listing every file the fix would change; apply it from there, or drop it
+
+The preview is the confirmation step: nothing is written until you accept it, so a fix that would touch a file you did not expect is visible before it lands rather than after.
 
 Where the module already has an explicit declaration, that declaration gains the `<public>` specifier in place. Where it has none — a folder is a module whether or not anything declares it — the declaration is written to [`_definitions.verse`](Configuration#module-visibility) at the Content root, nesting the module chain so the path still resolves:
 
@@ -108,6 +113,8 @@ The quick fix refuses rather than applying half an edit, and names the module st
 
 - **A module on the path is `scoped`, `epic_internal`, `private` or `protected`.** Making the target public would still not reach it, and overriding an access level someone chose deliberately is not the extension's call.
 - **The module is declared with a named access level.** It is reported rather than given a second specifier beside the first, which the compiler rejects.
+- **A project file cannot be read.** Whether that file declares part of the module is then unknown, and writing anyway could produce a second declaration the compiler rejects. The file is named in the message.
+- **A project file changed while the scan ran.** The offsets the fix computed no longer describe the file, so it stops and asks you to run the fix again rather than writing at stale positions.
 
 ---
 
@@ -182,11 +189,52 @@ With `behavior.sortImportsAlphabetically` enabled (the default), sorting is ther
 
 A new import is ranked against the whole file, not against one block, so it lands in the group the file's ordering calls for rather than always the first group. With sorting disabled, order is left untouched and new imports are appended after the last group.
 
+### The File Header Is Left Alone
+
+Where a file opens with a comment run — a licence, an attribution, a description of what the file is — a new import is written **below** it rather than above it, on every configuration. A run of blank lines alone is not a header.
+
 ### Comments Are Respected
 
-A `using` statement inside a `<# ... #>` block comment is ignored by every import operation, so a deliberately disabled import stays disabled: it is not counted as already present, not hoisted by **Optimize Imports**, and never written into. Nested block comments and the indented `<#>` form are handled, and a `<#` inside a `#` line comment does not open one.
+A `using` statement inside a `<# ... #>` block comment is ignored by every import operation, so a deliberately disabled import stays disabled: it is not counted as already present, not hoisted by **Optimize Imports**, and never written into. Nested block comments and the indented `<#>` form are handled.
+
+A `<#` written inside a `#` line comment opens a real block comment, exactly as one written in code does, and that block outlives the line it was opened on — it runs until a matching `#>`. This matches the compiler, and it means everything between the two is commented out:
+
+```verse
+# disabled for now <# using { Gadgets }
+using { Tools } #>
+```
+
+Neither import above counts as present, and neither is rewritten.
+
+A `#` inside the quoted segment of a path, such as `Mod'a#b'`, is part of the path rather than the start of a comment, so such an import reads whole and is neither rewritten into a different module nor duplicated.
 
 Files saved with Windows line endings keep them. Imports, the blank line after the import block, and the document body are all written with the line ending the file already uses.
+
+---
+
+## Organize Imports
+
+VS Code's own **Organize Imports** source action reaches the extension in `.verse` files, so the editor's standard entry points rebuild the import block:
+
+- `Shift+Alt+O`
+- The **Source Action** menu
+- `editor.codeActionsOnSave`, which runs it on every save:
+
+```json
+{
+    "[verse]": {
+        "editor.codeActionsOnSave": ["source.organizeImports"]
+    }
+}
+```
+
+This is the same operation as the **Optimize Imports** command on the [Commands](Commands#import-management) page, reached the way the rest of VS Code reaches it.
+
+---
+
+## Edits Are Checked Before They Are Written
+
+Both automatic import insertion and **Optimize Imports** compare their own output against the document before applying it. Where the rewrite would drop a line of your code, the edit is refused rather than applied, so a malformed file cannot be produced by an import operation that misread it.
 
 ---
 
@@ -223,6 +271,8 @@ No mappings ship by default, so this list is exactly what you put in it. A class
     "verseAutoImports.experimental.useDigestFiles": true
 }
 ```
+
+Where an identifier is declared by more than one bundled module, every one of them is offered as a quick fix rather than one being chosen for you. An identifier that exists only as a member of a parametric type, such as `Name` or `AddMember`, is not treated as a module member at all, so it no longer produces an import that does not fix the error.
 
 > **Note:** These features are experimental and may not always provide accurate suggestions.
 

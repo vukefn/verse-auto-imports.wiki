@@ -46,6 +46,7 @@ if(MyCharacter := Player.GetFortCharacter[]){}
 - **Path Tree Caching** - Fast identifier resolution with automatic cache updates
 - **Zero Configuration** - Works perfectly out of the box with sensible defaults
 - **Import Organization** - Sorts and consolidates imports with proper spacing, in an order Verse can actually resolve
+- **Editor-Native Organize Imports** - `Shift+Alt+O` and `editor.codeActionsOnSave` rebuild the import block in `.verse` files
 - **Comment-Aware** - Imports inside block comments stay commented out, and files keep their own line endings
 - **Flexible Configuration** - Customize behavior to match your coding style
 
@@ -53,7 +54,9 @@ if(MyCharacter := Player.GetFortCharacter[]){}
 
 - **VS Code:** 1.85.0 or newer
 - **Environment:** Working with `.verse` files in a UEFN project
-- **Language Server:** Verse language support enabled
+- **Language Server:** Epic's Verse extension, for automatic import detection
+
+The extension contributes the `verse` language id itself, so its editor features — the path conversion CodeLens and save-time import spacing — work on `.verse` files whether or not Epic's Verse extension is installed. Automatic import detection is driven by the compiler's diagnostics, so that part still needs Epic's extension.
 
 ## Contributing
 

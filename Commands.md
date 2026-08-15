@@ -26,6 +26,8 @@ Command IDs are stable across versions, so keybindings and tasks that reference 
 | **Optimize Imports** | `verseAutoImports.optimizeImports` | Sort and organize all imports in the current file |
 | **Add Import** | `verseAutoImports.addSingleImport` | Add a specific import; reached from a quick fix, not the palette |
 
+**Optimize Imports** is also VS Code's own Organize Imports source action in `.verse` files, so `Shift+Alt+O`, the Source Action menu and `editor.codeActionsOnSave` all run it. See [Organize Imports](Features#organize-imports).
+
 ---
 
 ## Path Conversion
@@ -57,7 +59,9 @@ See [Module Visibility](Features#module-visibility) for what it writes and when 
 
 ## Toggle Settings
 
-Each of these flips the matching setting in your **user** settings. The same toggles are available from the [Status Bar Menu](Status-Bar-Menu).
+Each of these flips the matching setting at the level that already holds a value: a folder setting where one exists, otherwise a workspace setting, otherwise your user settings. A toggle therefore takes effect even in a project whose workspace or folder settings already set the value, instead of writing a user setting the override would hide. In a multi-root workspace the folder containing the active file is the one that changes.
+
+The same toggles are available from the [Status Bar Menu](Status-Bar-Menu).
 
 | Command | ID | Setting it changes |
 |---------|----|--------------------|

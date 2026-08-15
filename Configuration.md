@@ -86,6 +86,8 @@ using { Utils }
 using { Components.PlayerManager }
 ```
 
+Grouping never overrides what Verse can resolve. Under `"localFirst"`, a digest import that a relative import resolves through is kept above that relative import rather than moved below it, because the order the group asks for would produce a file that does not compile.
+
 ### Empty Lines After Imports
 
 Control the spacing between imports and code:

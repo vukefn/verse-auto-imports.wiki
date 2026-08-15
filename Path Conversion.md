@@ -14,6 +14,7 @@ using { /creator@fortnite.com/MyProject/ProjectFiles/Textures }
 
 - [How It Works](#how-it-works)
 - [What the Relative Form Is Measured Against](#what-the-relative-form-is-measured-against)
+- [When Conversion Declines](#when-conversion-declines)
 - [Dot Notation Support](#dot-notation-support)
 - [Module Detection](#module-detection)
 - [Digest Modules](#digest-modules)
@@ -48,6 +49,16 @@ using { Gadgets.Tools }
 and not the longer `Scripts.Gadgets.Tools` that measuring from the project root would produce.
 
 Where the target is the file's own module, or one that encloses it, the bare module name is written instead: whatever encloses that module encloses the file too, so the name alone reaches it.
+
+---
+
+## When Conversion Declines
+
+"Use relative path" proposes a shorter spelling and then resolves it back from the importing file, through the same search the other direction uses. Where the short form would reach a **different** module, or no module at all, the conversion is refused and the import is left as it is.
+
+The conversion overwrites an import that compiles today, so refusing is the safe answer: a shortening that is not checked would replace a working import with one that silently points elsewhere.
+
+Conversion also declines where there is no relative form to give — a built-in module, a path outside the project, a workspace with no `.uefnproject`, or an importing file the Content root does not hold.
 
 ---
 

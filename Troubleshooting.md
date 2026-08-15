@@ -215,6 +215,8 @@ To share logs when reporting issues:
 2. Go to `Utilities`
 3. Click `Export Debug Logs`
 
+When a command fails — a toggle, either debug-capture command, or Rebuild Path Cache — the failure is recorded in the log, so an export taken after the problem holds the failure you are reporting.
+
 ---
 
 ## Getting Help
